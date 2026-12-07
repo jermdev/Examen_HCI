@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Conecta Salud: plataforma accesible de bienestar, consultas médicas y sedes de atención." />
+  <title>Conecta Salud — Bienestar y Atención Médica</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Enlace rápido para usuarios de teclado y lectores de pantalla (WCAG 2.4.1) -->
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Región de anuncios dinámicos para lectores de pantalla -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Encabezado principal -->
+  <header class="app-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            <path d="M12 7v6"/>
+            <path d="M9 10h6"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-title">Conecta Salud</h1>
+          <p class="brand-subtitle">Cuidado accesible para ti y tu familia</p>
+        </div>
+      </div>
+
+      <!-- Controles inclusivos de lectura y contraste -->
+      <nav class="a11y-toolbar" aria-label="Opciones de accesibilidad visual">
+        <button type="button" id="btn-toggle-text" class="btn-a11y" aria-pressed="false">
+          <span aria-hidden="true">A+</span>
+          <span>Texto grande</span>
+        </button>
+        <button type="button" id="btn-toggle-contrast" class="btn-a11y" aria-pressed="false">
+          <span aria-hidden="true">◐</span>
+          <span>Alto contraste</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Pantalla Principal con las 3 secciones clave -->
+  <main id="contenido-principal" class="container main-dashboard" tabindex="-1">
+    <!-- Sección 1: Consejos para la salud -->
+    <section class="dashboard-card section-consejos" aria-labelledby="heading-consejos">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-badge-icon" aria-hidden="true" id="icon-section-consejos"></span>
+          <h2 id="heading-consejos" class="section-title">Consejos para la salud</h2>
+        </div>
+        <button
+          type="button"
+          class="btn-primary"
+          data-open-modal="modal-consejos"
+          aria-haspopup="dialog"
+          aria-controls="modal-consejos"
+        >
+          Ver todos
+          <span class="sr-only">los consejos para la salud</span>
+        </button>
+      </div>
+
+      <p class="section-hint">Hábitos diarios recomendados para mantener tu bienestar.</p>
+      <div id="preview-consejos" class="consejos-preview-grid" role="list"></div>
+    </section>
+
+    <!-- Sección 2: Consultas -->
+    <section class="dashboard-card section-consultas" aria-labelledby="heading-consultas">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-badge-icon" aria-hidden="true" id="icon-section-consultas"></span>
+          <h2 id="heading-consultas" class="section-title">Consultas</h2>
+        </div>
+        <button
+          type="button"
+          class="btn-primary"
+          data-open-modal="modal-consultas"
+          aria-haspopup="dialog"
+          aria-controls="modal-consultas"
+        >
+          Ver todos
+          <span class="sr-only">las consultas programadas</span>
+        </button>
+      </div>
+
+      <p class="section-hint">Próximas citas y revisiones médicas registradas.</p>
+      <ul id="preview-consultas" class="consultas-preview-list"></ul>
+    </section>
+
+    <!-- Sección 3: Sedes -->
+    <section class="dashboard-card section-sedes" aria-labelledby="heading-sedes">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-badge-icon" aria-hidden="true" id="icon-section-sedes"></span>
+          <h2 id="heading-sedes" class="section-title">Sedes</h2>
+        </div>
+        <button
+          type="button"
+          class="btn-primary"
+          data-open-modal="modal-sedes"
+          aria-haspopup="dialog"
+          aria-controls="modal-sedes"
+        >
+          Ver todos
+          <span class="sr-only">las sedes y especialidades</span>
+        </button>
+      </div>
+
+      <p class="section-hint">Centro de atención más cercano y especialidades disponibles.</p>
+      <div id="preview-sedes" class="sede-preview-container"></div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       MODALES (Izquierda: Regresar | Centro: Nombre sección | Derecha: Icono)
+       ===================================================================== -->
+
+  <!-- Modal 1: Buenos hábitos (Consejos para la salud) -->
+  <dialog id="modal-consejos" class="app-modal" aria-labelledby="modal-consejos-title">
+    <div class="modal-surface">
+      <header class="modal-header">
+        <button type="button" class="btn-back" data-close-modal>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"/>
+            <path d="m12 19-7-7 7-7"/>
+          </svg>
+          <span>Regresar</span>
+        </button>
+        <h2 id="modal-consejos-title" class="modal-title">Buenos hábitos</h2>
+        <div class="modal-header-icon" id="modal-icon-consejos" aria-hidden="true"></div>
+      </header>
+
+      <div class="modal-body">
+        <p class="modal-intro">Sigue estas rutinas sencillas cada día para fortalecer tu salud física y mental.</p>
+        <ul id="modal-list-consejos" class="habitos-full-list"></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal 2: Consultas -->
+  <dialog id="modal-consultas" class="app-modal" aria-labelledby="modal-consultas-title">
+    <div class="modal-surface">
+      <header class="modal-header">
+        <button type="button" class="btn-back" data-close-modal>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"/>
+            <path d="m12 19-7-7 7-7"/>
+          </svg>
+          <span>Regresar</span>
+        </button>
+        <h2 id="modal-consultas-title" class="modal-title">Consultas</h2>
+        <div class="modal-header-icon" id="modal-icon-consultas" aria-hidden="true"></div>
+      </header>
+
+      <div class="modal-body">
+        <p class="modal-intro">Detalle completo de consultas médicas, motivos de revisión, horarios y sedes asignadas.</p>
+        <ul id="modal-list-consultas" class="consultas-full-list"></ul>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal 3: Sedes -->
+  <dialog id="modal-sedes" class="app-modal" aria-labelledby="modal-sedes-title">
+    <div class="modal-surface">
+      <header class="modal-header">
+        <button type="button" class="btn-back" data-close-modal>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"/>
+            <path d="m12 19-7-7 7-7"/>
+          </svg>
+          <span>Regresar</span>
+        </button>
+        <h2 id="modal-sedes-title" class="modal-title">Sedes</h2>
+        <div class="modal-header-icon" id="modal-icon-sedes" aria-hidden="true"></div>
+      </header>
+
+      <div class="modal-body">
+        <p class="modal-intro">Ubicaciones, referencias de llegada y especialidades médicas disponibles por sede.</p>
+        <div id="modal-list-sedes" class="sedes-full-grid" role="list"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

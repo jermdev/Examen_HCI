@@ -1,0 +1,675 @@
+/* ==========================================================================
+   SISTEMA DE DISEÑO ACCESIBLE — CONECTA SALUD
+   Distribución 60-30-10:
+   - 60% Blanco hueso (#F8FAFC): Fondo principal descanso visual
+   - 30% Celeste suave (#E0F2FE) + Azul pálido (#BAE6FD): Tarjetas y bloques
+   - 10% Azul clínico profundo (#0F4C81): Botones e interacciones (WCAG AAA)
+   ========================================================================== */
+
+:root {
+  /* Paleta base 60-30-10 */
+  --color-bone-60: #f8fafc;
+  --color-surface-white: #ffffff;
+  --color-sky-30: #e0f2fe;
+  --color-sky-soft: #f0f9ff;
+  --color-pale-blue: #bae6fd;
+  --color-primary-10: #0f4c81;
+  --color-primary-hover: #0a365c;
+
+  /* Tipografía y contraste WCAG AAA */
+  --color-text-main: #0f172a;
+  --color-text-muted: #334155;
+  --color-text-on-primary: #ffffff;
+  --color-focus-ring: #d97706;
+
+  /* Espaciado, radios y sombras */
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 14px rgba(15, 76, 129, 0.08);
+  --shadow-modal: 0 20px 45px rgba(15, 23, 42, 0.25);
+
+  /* Tipografía fluida y accesible */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --touch-target: 48px;
+}
+
+/* Modo Texto Grande (A+) */
+html.large-text {
+  font-size: 118.75%; /* Escala 16px -> 19px de forma proporcional */
+}
+
+/* Modo Alto Contraste (WCAG AAA reforzado) */
+html.high-contrast {
+  --color-bone-60: #ffffff;
+  --color-surface-white: #ffffff;
+  --color-sky-30: #ffffff;
+  --color-sky-soft: #f1f5f9;
+  --color-pale-blue: #000000;
+  --color-primary-10: #002855;
+  --color-primary-hover: #000000;
+  --color-text-main: #000000;
+  --color-text-muted: #111827;
+  --color-focus-ring: #b45309;
+}
+
+/* Reset y base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  background-color: var(--color-bone-60);
+  color: var(--color-text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Utilidad accesible solo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link para navegación rápida por teclado */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background: var(--color-primary-10);
+  color: var(--color-text-on-primary);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  text-decoration: none;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Enfoque visible universal (WCAG 2.4.7 / 2.4.11) */
+:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   HEADER PRINCIPAL
+   ========================================================================== */
+.app-header {
+  background-color: var(--color-surface-white);
+  border-bottom: 2px solid var(--color-pale-blue);
+  padding-block: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-sky-30);
+  color: var(--color-primary-10);
+  border: 2px solid var(--color-pale-blue);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 800;
+  color: var(--color-primary-10);
+  line-height: 1.2;
+}
+
+.brand-subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.a11y-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.btn-a11y {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: var(--touch-target);
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-primary-10);
+  background-color: var(--color-bone-60);
+  color: var(--color-primary-10);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-a11y:hover,
+.btn-a11y[aria-pressed="true"] {
+  background-color: var(--color-primary-10);
+  color: var(--color-text-on-primary);
+}
+
+/* ==========================================================================
+   PANEL PRINCIPAL — UNA SOLA COLUMNA CENTRADA
+   ========================================================================== */
+.main-dashboard {
+  width: min(820px, 100% - 2rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding-block: 1.75rem 3rem;
+}
+
+.dashboard-card {
+  background-color: var(--color-surface-white);
+  border: 2px solid var(--color-pale-blue);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.section-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.section-badge-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--color-sky-30);
+  color: var(--color-primary-10);
+  flex-shrink: 0;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
+.section-hint {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+/* Botón principal "Ver todos" (10% Azul clínico AAA) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  min-width: 118px;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  background-color: var(--color-primary-10);
+  color: var(--color-text-on-primary);
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* ==========================================================================
+   MUESTRAS EN PANTALLA PRINCIPAL
+   ========================================================================== */
+/* 1. Consejos preview */
+.consejos-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+}
+
+.consejo-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-sky-30);
+  border: 2px solid var(--color-pale-blue);
+  color: var(--color-text-main);
+  font-weight: 700;
+}
+
+.consejo-chip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--color-surface-white);
+  color: var(--color-primary-10);
+  flex-shrink: 0;
+}
+
+/* 2. Consultas preview */
+.consultas-preview-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.consulta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-sky-soft);
+  border: 2px solid var(--color-pale-blue);
+}
+
+.consulta-main-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.consulta-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--color-sky-30);
+  color: var(--color-primary-10);
+  flex-shrink: 0;
+}
+
+.consulta-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-text-main);
+}
+
+.consulta-meta {
+  margin: 0.1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.consulta-date-pill {
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-sky-30);
+  color: var(--color-primary-10);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* 3. Sedes preview */
+.sede-preview-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 1.1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-sky-soft);
+  border: 2px solid var(--color-pale-blue);
+}
+
+@media (min-width: 640px) {
+  .sede-preview-card {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
+}
+
+.sede-visual-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-sky-30);
+  color: var(--color-primary-10);
+  border: 2px solid var(--color-pale-blue);
+}
+
+.sede-name {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-primary-10);
+}
+
+.sede-address,
+.sede-reference {
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+  color: var(--color-text-main);
+}
+
+/* ==========================================================================
+   MODALES ACCESIBLES (Encabezado: Regresar | Título centrado | Icono)
+   ========================================================================== */
+.app-modal {
+  width: min(760px, calc(100% - 1.5rem));
+  max-height: 88dvh;
+  padding: 0;
+  border: 2px solid var(--color-primary-10);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bone-60);
+  color: var(--color-text-main);
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+}
+
+.app-modal::backdrop {
+  background-color: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(2px);
+}
+
+.app-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-surface {
+  display: flex;
+  flex-direction: column;
+  max-height: 88dvh;
+}
+
+/* Grid de 3 columnas que mantiene el título 100% centrado */
+.modal-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--color-sky-30);
+  border-bottom: 2px solid var(--color-pale-blue);
+}
+
+.btn-back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: var(--touch-target);
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-primary-10);
+  background-color: var(--color-surface-white);
+  color: var(--color-primary-10);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-back:hover {
+  background-color: var(--color-primary-10);
+  color: var(--color-text-on-primary);
+}
+
+.modal-title {
+  justify-self: center;
+  margin: 0;
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  font-weight: 800;
+  text-align: center;
+  color: var(--color-primary-10);
+}
+
+.modal-header-icon {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-white);
+  color: var(--color-primary-10);
+  border: 2px solid var(--color-pale-blue);
+}
+
+.modal-body {
+  padding: 1.35rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.modal-intro {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.98rem;
+}
+
+/* Contenido Modal 1: Buenos hábitos (Wireframe Página 8) */
+.habitos-full-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.habito-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-white);
+  border: 2px solid var(--color-pale-blue);
+  box-shadow: var(--shadow-card);
+}
+
+.habito-icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: var(--color-sky-30);
+  color: var(--color-primary-10);
+  flex-shrink: 0;
+}
+
+.habito-titulo {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
+.habito-detalle {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+}
+
+/* Contenido Modal 2: Consultas */
+.consultas-full-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.consulta-full-card {
+  padding: 1.15rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-white);
+  border: 2px solid var(--color-pale-blue);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.consulta-full-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.consulta-status {
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-sky-30);
+  color: var(--color-primary-10);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Contenido Modal 3: Sedes (Wireframe Página 10) */
+.sedes-full-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+.sede-full-card {
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-white);
+  border: 2px solid var(--color-pale-blue);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sede-full-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.sede-especialidades-box {
+  padding-top: 0.85rem;
+  border-top: 2px solid var(--color-sky-30);
+}
+
+.especialidades-label {
+  margin: 0 0 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
+.especialidades-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.especialidad-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-sky-30);
+  border: 1.5px solid var(--color-pale-blue);
+  color: var(--color-primary-10);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+/* Respeto a usuarios con sensibilidad al movimiento (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
